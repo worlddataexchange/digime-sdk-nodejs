@@ -48,6 +48,7 @@ export default [
             "unicorn/no-useless-coercion": "off",
             "unicorn/prefer-else-if": "off",
             "unicorn/prefer-await": "off",
+            "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
             "prettier/prettier": "warn",
         },
     },

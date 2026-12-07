@@ -47,8 +47,7 @@ const _readFile = async (options: ReadFileOptionsFormated, sdkConfig: SDKConfigu
         throw new TypeValidationError("Parameter sessionKey should be a non empty string");
     }
 
-    const response = await fetchFile(options, sdkConfig);
-    const { compression, fileContent, fileMetadata, lastModified } = response;
+    const { compression, fileContent, fileMetadata, lastModified } = await fetchFile(options, sdkConfig);
     let data: Buffer = decryptData(privateKey, fileContent);
 
     if (compression === "brotli") {

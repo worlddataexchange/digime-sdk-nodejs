@@ -157,7 +157,7 @@ describe.each<[string, ReturnType<typeof init>, string, string]>([
                         callback: CALLBACK_URL,
                     });
                 } catch (error_) {
-                    if (!(error_ instanceof Error)) {
+                    if (!(error_ instanceof ServerError)) {
                         throw error_;
                     }
                     error = error_;

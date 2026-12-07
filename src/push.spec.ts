@@ -15,7 +15,7 @@ import {
 import { TEST_BASE_URL, TEST_CUSTOM_BASE_URL, TEST_CUSTOM_ONBOARD_URL } from "../utils/test-constants";
 import { ContractDetails } from "./types/common";
 import { URL } from "node:url";
-import { sign } from "jsonwebtoken";
+import { sign, type JwtPayload } from "jsonwebtoken";
 import { HTTPError } from "got/dist/source";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -177,30 +177,28 @@ describe.each<[string, ReturnType<typeof SDK.init>, string]>([
                     .post(`${new URL(baseUrl).pathname}permission-access/import`)
                     .reply(201);
 
-                const jwt: string = sign(
-                    {
-                        access_token: {
-                            expires_on: 1_000_000,
-                            value: "refreshed-sample-token",
-                        },
-                        refresh_token: {
-                            expires_on: 1_000_000,
-                            value: "refreshed-refresh-token",
-                        },
-                        sub: "test-user-id",
-                        consentid: "test-consent-id",
+                const payload: JwtPayload = {
+                    access_token: {
+                        expires_on: 1_000_000,
+                        value: "refreshed-sample-token",
                     },
-                    testKeyPair.privateKey,
-                    {
-                        algorithm: "PS512",
-                        noTimestamp: true,
-                        header: {
-                            alg: "PS512",
-                            jku: `${baseUrl}test-jku-url`,
-                            kid: "test-kid",
-                        },
-                    }
-                );
+                    refresh_token: {
+                        expires_on: 1_000_000,
+                        value: "refreshed-refresh-token",
+                    },
+                    sub: "test-user-id",
+                    consentid: "test-consent-id",
+                };
+
+                const jwt: string = sign(payload, testKeyPair.privateKey, {
+                    algorithm: "PS512",
+                    noTimestamp: true,
+                    header: {
+                        alg: "PS512",
+                        jku: `${baseUrl}test-jku-url`,
+                        kid: "test-kid",
+                    },
+                });
 
                 const refreshScope = nock(new URL(baseUrl).origin)
                     .post(`${new URL(baseUrl).pathname}oauth/token`)
@@ -279,7 +277,7 @@ describe.each<[string, ReturnType<typeof SDK.init>, string]>([
                 try {
                     await sdk.pushData({ ...defaultValidDataPush });
                 } catch (error_) {
-                    if (!(error_ instanceof Error)) {
+                    if (!(error_ instanceof ServerError)) {
                         throw error_;
                     }
                     error = error_;

@@ -120,6 +120,7 @@ const _pushToLibrary = async (
     await net.post(requestPath.href, {
         headers: {
             "Content-Type": "application/octet-stream",
+            Accept: "application/json",
             FileDescriptor: fileDescriptor,
         },
         body: fileData,
@@ -180,6 +181,7 @@ const _pushToProvider = async (
     await net.post(requestPath.href, {
         headers: {
             "Content-Type": "application/json",
+            Accept: "application/json",
             accountId,
         },
         json: data,

@@ -42,8 +42,7 @@ const _readFileMetadata = async (
         throw new TypeValidationError("Parameter fileName should be a non empty string");
     }
 
-    const response = await fetchFileMetadata(options, sdkConfig);
-    const { fileMetadata } = response;
+    const { fileMetadata } = await fetchFileMetadata(options, sdkConfig);
 
     return {
         fileMetadata,

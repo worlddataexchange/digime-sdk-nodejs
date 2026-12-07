@@ -129,7 +129,7 @@ const _getOnboardServiceUrl = async (
         userAccessToken,
         contractDetails,
         callback,
-        sourceType,
+        sourceType = "pull",
         sampleData,
         sessionOptions,
         locale,
@@ -192,7 +192,7 @@ const _getOnboardServiceUrl = async (
 
     result.search = new URLSearchParams({
         code,
-        sourceType: sourceType || "pull",
+        sourceType: sourceType,
         ...(serviceId && { service: serviceId.toString() }),
         ...(sampleData && sampleData.dataSet && { sampleDataSet: sampleData.dataSet }),
         ...(sampleData && sampleData.autoOnboard && { sampleDataAutoOnboard: sampleData.autoOnboard.toString() }),
