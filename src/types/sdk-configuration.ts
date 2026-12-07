@@ -13,12 +13,12 @@ export interface SDKConfiguration {
     applicationId: string;
 
     /**
-     * Root URL for the digi.me API. Default is https://api.digi.me/v1.7/
+     * Root URL for the digi.me API. Default is https://api.wdxglobal.com/v1.7/
      */
     baseUrl?: string;
 
     /**
-     * Root URL for the digi.me web onboard. Default is https://api.digi.me/apps/saas/
+     * Root URL for the digi.me web onboard. Default is https://apps.wdxglobal.com/auth/
      */
     onboardUrl?: string;
 
@@ -29,7 +29,7 @@ export interface SDKConfiguration {
     retryOptions?: RetryOptions;
 
     /**
-     * Cloud URL for the digi.me API. Default is https://cloud.digi.me/v1/
+     * Cloud URL for the digi.me API. Default is https://cloud.wdxglobal.com/v1/
      */
     cloudBaseUrl?: string;
 }

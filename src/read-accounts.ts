@@ -6,6 +6,7 @@ import { net } from "./net";
 import { sign } from "jsonwebtoken";
 import { getRandomAlphaNumeric } from "./crypto";
 import { UserAccessToken, UserAccessTokenCodec } from "./types/user-access-token";
+import { AccessTokenChangeOptions } from "./types/access-token-change";
 import { SDKConfiguration } from "./types/sdk-configuration";
 import { ContractDetails, ContractDetailsCodec } from "./types/common";
 import * as t from "io-ts";
@@ -13,7 +14,7 @@ import { TypeValidationError } from "./errors";
 import { codecAssertion, CodecAssertion } from "./utils/codec-assertion";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
 
-export interface ReadAccountsOptions {
+export interface ReadAccountsOptions extends AccessTokenChangeOptions {
     contractDetails: ContractDetails;
     userAccessToken: UserAccessToken;
 }

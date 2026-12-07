@@ -17,7 +17,7 @@ Once you have authorized a write contract, you should have the `userAccessToken`
 // contractDetails - The same one used in getAuthorizeUrl().
 // userAccessToken - The user access token from the authorization step.
 // data - An object containing the buffer of the file to upload and some meta data. If type is provider then Record<string, unknown> type is expected.
-// onAccessTokenChange - A function that will be called when AccessToken is changed.
+// onAccessTokenChange - Optional. Called with (newToken, previousToken) right after the SDK refreshed the access token, before the push is retried. It is awaited: if it throws, the push fails.
 // version - Can be "stu3" or  "3.0.2" and it is used only for provider type.
 // standard -  For now only can be set to "fhir" and it is used only for provider type.
 // accountId - Id of account where push needs to be submited. Only for provider type. List of accounts where account Id can be found is related to readAccounts method. Callback URL after authorization will also return accountReference that can be used to match exact account object where push needs to be submited.
@@ -31,7 +31,7 @@ await sdk.pushData({
         fileName: req.file.originalname,
         fileDescriptor: JSON.parse(fileMeta),
     },
-    onAccessTokenChange(response) {
+    async onAccessTokenChange(newToken, previousToken) {
         // Add logic to save new access token
     },
 });

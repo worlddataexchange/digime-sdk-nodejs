@@ -8,17 +8,18 @@ import { net } from "./net";
 import { assertIsCAFileListResponse, CAFileListResponse } from "./types/api/ca-file-list-response";
 import { SDKConfiguration } from "./types/sdk-configuration";
 import { UserAccessToken } from "./types/user-access-token";
+import { AccessTokenChangeOptions } from "./types/access-token-change";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
 import { ContractDetails } from "./types/common";
 
-interface ReadFileListOptions {
+interface ReadFileListOptions extends AccessTokenChangeOptions {
     sessionKey: string;
     contractId: string;
     privateKey: string;
     userAccessToken: UserAccessToken;
 }
 
-interface ReadFileListOptionsFormated {
+interface ReadFileListOptionsFormated extends AccessTokenChangeOptions {
     sessionKey: string;
     userAccessToken: UserAccessToken;
     contractDetails: ContractDetails;
@@ -72,6 +73,7 @@ const readFileList = async (
     const formatedOptions: ReadFileListOptionsFormated = {
         sessionKey: props.sessionKey,
         userAccessToken: props.userAccessToken,
+        onAccessTokenChange: props.onAccessTokenChange,
         contractDetails: {
             contractId: props.contractId,
             privateKey: props.privateKey,

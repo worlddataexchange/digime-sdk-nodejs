@@ -48,9 +48,9 @@ import type { RetryOptions } from "./types/retry-options";
 import { getReauthorizeUrl, GetReauthorizeUrlOptions } from "./get-reauthorize-url";
 import { getContractDetails, GetContractDetailsOptions } from "./get-contract-details";
 
-const CLOUD_BASE_URL = "https://cloud.digi.me/v1/";
-const DEFAULT_BASE_URL = "https://api.digi.me/v1.7/";
-const DEFAULT_ONBOARD_URL = "https://api.digi.me/apps/saas/";
+const CLOUD_BASE_URL = "https://cloud.wdxglobal.com/v1/";
+const DEFAULT_BASE_URL = "https://api.wdxglobal.com/v1.7/";
+const DEFAULT_ONBOARD_URL = "https://apps.wdxglobal.com/auth/";
 const DEFAULT_RETRIES_OPTIONS = {
     limit: 2,
 } satisfies RetryOptions;

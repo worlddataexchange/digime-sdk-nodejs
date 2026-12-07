@@ -8,7 +8,7 @@ import * as SDK from ".";
 import { SAMPLE_TOKEN, TEST_BASE_URL, TEST_CUSTOM_BASE_URL, TEST_CUSTOM_ONBOARD_URL } from "../utils/test-constants";
 import { TypeValidationError } from "./errors";
 import { ContractDetails } from "./types/common";
-import { sign } from "jsonwebtoken";
+import { sign, type JwtPayload } from "jsonwebtoken";
 import { UserAccessToken, UserAccessTokenCodec } from "./types/user-access-token";
 import { testKeyPair } from "../fixtures/write/example-data-pushes";
 
@@ -130,30 +130,28 @@ describe.each<[string, ReturnType<typeof SDK.init>, string]>([
         let token: UserAccessToken;
 
         beforeAll(async () => {
-            const jwt: string = sign(
-                {
-                    access_token: {
-                        expires_on: 1_000_000,
-                        value: "sample-token",
-                    },
-                    refresh_token: {
-                        expires_on: 1_000_000,
-                        value: "sample-refresh-token",
-                    },
-                    sub: "test-user-id",
-                    consentid: "test-consent-id",
+            const payload: JwtPayload = {
+                access_token: {
+                    expires_on: 1_000_000,
+                    value: "sample-token",
                 },
-                testKeyPair.privateKey,
-                {
-                    algorithm: "PS512",
-                    noTimestamp: true,
-                    header: {
-                        alg: "PS512",
-                        jku: `${baseUrl}test-jku-url`,
-                        kid: "test-kid",
-                    },
-                }
-            );
+                refresh_token: {
+                    expires_on: 1_000_000,
+                    value: "sample-refresh-token",
+                },
+                sub: "test-user-id",
+                consentid: "test-consent-id",
+            };
+
+            const jwt: string = sign(payload, testKeyPair.privateKey, {
+                algorithm: "PS512",
+                noTimestamp: true,
+                header: {
+                    alg: "PS512",
+                    jku: `${baseUrl}test-jku-url`,
+                    kid: "test-kid",
+                },
+            });
 
             nock(new URL(baseUrl).origin)
                 .post(`${new URL(baseUrl).pathname}oauth/token`)
