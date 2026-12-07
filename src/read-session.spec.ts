@@ -9,7 +9,7 @@ import { SAMPLE_TOKEN, TEST_BASE_URL, TEST_CUSTOM_BASE_URL, TEST_CUSTOM_ONBOARD_
 import { ServerError, TypeValidationError } from "./errors";
 import { ReadSessionResponse } from "./read-session";
 import { ContractDetails } from "./types/common";
-import { sign } from "jsonwebtoken";
+import { sign, type JwtPayload } from "jsonwebtoken";
 import { isDeepStrictEqual } from "node:util";
 import { testKeyPair } from "../fixtures/write/example-data-pushes";
 
@@ -231,30 +231,28 @@ describe.each<[string, ReturnType<typeof SDK.init>, string]>([
         };
 
         beforeAll(async () => {
-            const jwt: string = sign(
-                {
-                    access_token: {
-                        expires_on: 1_000_000,
-                        value: "refreshed-sample-token",
-                    },
-                    refresh_token: {
-                        expires_on: 1_000_000,
-                        value: "refreshed-refresh-token",
-                    },
-                    sub: "test-user-id",
-                    consentid: "test-consent-id",
+            const payload: JwtPayload = {
+                access_token: {
+                    expires_on: 1_000_000,
+                    value: "refreshed-sample-token",
                 },
-                testKeyPair.privateKey,
-                {
-                    algorithm: "PS512",
-                    noTimestamp: true,
-                    header: {
-                        alg: "PS512",
-                        jku: `${baseUrl}test-jku-url`,
-                        kid: "test-kid",
-                    },
-                }
-            );
+                refresh_token: {
+                    expires_on: 1_000_000,
+                    value: "refreshed-refresh-token",
+                },
+                sub: "test-user-id",
+                consentid: "test-consent-id",
+            };
+
+            const jwt: string = sign(payload, testKeyPair.privateKey, {
+                algorithm: "PS512",
+                noTimestamp: true,
+                header: {
+                    alg: "PS512",
+                    jku: `${baseUrl}test-jku-url`,
+                    kid: "test-kid",
+                },
+            });
 
             const triggerScope = nock(new URL(baseUrl).origin)
                 .post(`${new URL(baseUrl).pathname}permission-access/trigger`)
@@ -347,7 +345,7 @@ describe.each<[string, ReturnType<typeof SDK.init>, string]>([
                     userAccessToken: SAMPLE_TOKEN,
                 });
             } catch (error_) {
-                if (!(error_ instanceof Error)) {
+                if (!(error_ instanceof ServerError)) {
                     throw error_;
                 }
                 error = error_;

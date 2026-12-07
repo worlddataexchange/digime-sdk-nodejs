@@ -159,8 +159,15 @@ const getAuthorizeUrl = async (
     }
 
     const { code, codeVerifier, session } = await _authorize(props, sdkConfig);
-    const { serviceId, sourceType, sampleData, locale, includeSampleDataOnlySources, triggerQuery, sourcesScope } =
-        props;
+    const {
+        serviceId,
+        sourceType = "pull",
+        sampleData,
+        locale,
+        includeSampleDataOnlySources,
+        triggerQuery,
+        sourcesScope,
+    } = props;
 
     let storageRef;
     if (props.storageId) {
@@ -170,8 +177,8 @@ const getAuthorizeUrl = async (
     const result: URL = new URL(`${String(sdkConfig.onboardUrl)}authorize`);
     result.search = new URLSearchParams({
         code,
-        sourceType: sourceType || "pull",
-        ...(serviceId && { service: serviceId.toString() }),
+        sourceType: sourceType,
+        ...(serviceId && { service: String(serviceId) }),
         ...(sampleData && sampleData.dataSet && { sampleDataSet: sampleData.dataSet }),
         ...(sampleData && sampleData.autoOnboard && { sampleDataAutoOnboard: sampleData.autoOnboard.toString() }),
         ...(locale && { lng: locale }),

@@ -1,6 +1,6 @@
 [
     {
-        "scope": "https://api.digi.me",
+        "scope": "https://api.wdxglobal.com",
         "path": "/v1.7/permission-access/query/test-session-key/file1.json",
         "method": "GET",
         "status": 200,
@@ -25,12 +25,12 @@
     },
 
     {
-        "scope": "https://api.digi.test",
+        "scope": "https://api.wdx.test",
         "path": "/v7/permission-access/query/test-session-key/file1.json",
         "method": "GET",
         "status": 200,
         "response": {
-            "test-content": "api.digi.test-file1.json"
+            "test-content": "api.wdx.test-file1.json"
         },
         "rawHeaders": {
             "x-metadata": {
@@ -50,7 +50,7 @@
     },
 
     {
-        "scope": "https://api.digi.me",
+        "scope": "https://api.wdxglobal.com",
         "path": "/v1.7/permission-access/query/test-session-key/file2.json",
         "method": "GET",
         "status": 200,
@@ -75,12 +75,12 @@
     },
 
     {
-        "scope": "https://api.digi.test",
+        "scope": "https://api.wdx.test",
         "path": "/v7/permission-access/query/test-session-key/file2.json",
         "method": "GET",
         "status": 200,
         "response": {
-            "test-content": "api.digi.test-file2.json"
+            "test-content": "api.wdx.test-file2.json"
         },
         "rawHeaders": {
             "x-metadata": {
@@ -100,12 +100,12 @@
     },
 
     {
-        "scope": "https://api.digi.me",
+        "scope": "https://api.wdxglobal.com",
         "path": "/v1.7/permission-access/query/test-session-key/file3.json",
         "method": "GET",
         "status": 200,
         "response": {
-            "test-content": "api.digi.test-file3.json"
+            "test-content": "api.wdx.test-file3.json"
         },
         "rawHeaders": {
             "x-metadata": {
@@ -119,12 +119,12 @@
     },
 
     {
-        "scope": "https://api.digi.test",
+        "scope": "https://api.wdx.test",
         "path": "/v7/permission-access/query/test-session-key/file3.json",
         "method": "GET",
         "status": 200,
         "response": {
-            "test-content": "api.digi.test-file3.json"
+            "test-content": "api.wdx.test-file3.json"
         },
         "rawHeaders": {
             "x-metadata": {

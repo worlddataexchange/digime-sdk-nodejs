@@ -5,7 +5,8 @@
         "module": "commonjs",
         "rootDir": "src",
         "outDir": "./dist/main",
-        "noEmit": false
+        "noEmit": false,
+        "skipLibCheck": true
     },
     "include": ["src/**/*"],
     "exclude": ["src/**/__mocks__/*", "**/*.spec.ts"]
