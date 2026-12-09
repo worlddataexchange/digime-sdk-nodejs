@@ -10,11 +10,12 @@ import { assertIsDecodedCAFileHeaderResponse, MappedFileMetadata, RawFileMetadat
 import * as zlib from "node:zlib";
 import { SDKConfiguration } from "./types/sdk-configuration";
 import { UserAccessToken } from "./types/user-access-token";
+import { AccessTokenChangeOptions } from "./types/access-token-change";
 import { sign } from "jsonwebtoken";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
 import { ContractDetails } from "./types/common";
 
-export interface ReadFileOptions {
+export interface ReadFileOptions extends AccessTokenChangeOptions {
     sessionKey: string;
     privateKey: string;
     fileName: string;
@@ -22,7 +23,7 @@ export interface ReadFileOptions {
     userAccessToken: UserAccessToken;
 }
 
-interface ReadFileOptionsFormated {
+interface ReadFileOptionsFormated extends AccessTokenChangeOptions {
     sessionKey: string;
     fileName: string;
     userAccessToken: UserAccessToken;
@@ -47,8 +48,7 @@ const _readFile = async (options: ReadFileOptionsFormated, sdkConfig: SDKConfigu
         throw new TypeValidationError("Parameter sessionKey should be a non empty string");
     }
 
-    const response = await fetchFile(options, sdkConfig);
-    const { compression, fileContent, fileMetadata, lastModified } = response;
+    const { compression, fileContent, fileMetadata, lastModified } = await fetchFile(options, sdkConfig);
     let data: Buffer = decryptData(privateKey, fileContent);
 
     if (compression === "brotli") {
@@ -129,6 +129,7 @@ const readFile = async (options: ReadFileOptions, sdkConfig: SDKConfiguration): 
         sessionKey: options.sessionKey,
         fileName: options.fileName,
         userAccessToken: options.userAccessToken,
+        onAccessTokenChange: options.onAccessTokenChange,
         contractDetails: {
             contractId: options.contractId,
             privateKey: options.privateKey,

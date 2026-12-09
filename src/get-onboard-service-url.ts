@@ -8,6 +8,7 @@ import { getRandomAlphaNumeric } from "./crypto";
 import { net } from "./net";
 import { Session } from "./types/api/session";
 import { UserAccessToken, UserAccessTokenCodec } from "./types/user-access-token";
+import { AccessTokenChangeOptions } from "./types/access-token-change";
 import { sign } from "jsonwebtoken";
 import { URL, URLSearchParams } from "node:url";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
@@ -30,7 +31,7 @@ import { TypeValidationError } from "./errors";
 import { isNonEmptyString } from "./utils/basic-utils";
 import sdkVersion from "./sdk-version";
 
-export interface GetOnboardServiceUrlOptions {
+export interface GetOnboardServiceUrlOptions extends AccessTokenChangeOptions {
     /**
      * Any contract related details here.
      */
@@ -129,7 +130,7 @@ const _getOnboardServiceUrl = async (
         userAccessToken,
         contractDetails,
         callback,
-        sourceType,
+        sourceType = "pull",
         sampleData,
         sessionOptions,
         locale,
@@ -192,7 +193,7 @@ const _getOnboardServiceUrl = async (
 
     result.search = new URLSearchParams({
         code,
-        sourceType: sourceType || "pull",
+        sourceType: sourceType,
         ...(serviceId && { service: serviceId.toString() }),
         ...(sampleData && sampleData.dataSet && { sampleDataSet: sampleData.dataSet }),
         ...(sampleData && sampleData.autoOnboard && { sampleDataAutoOnboard: sampleData.autoOnboard.toString() }),

@@ -3,7 +3,7 @@
  */
 
 import { handleServerResponse, net } from "./net";
-import { sign } from "jsonwebtoken";
+import { sign, type JwtPayload } from "jsonwebtoken";
 import { createDecryptStream, createEncryptStream, getRandomAlphaNumeric } from "./crypto";
 import { SDKConfiguration } from "./types/sdk-configuration";
 import { ContractDetails, ContractDetailsCodec } from "./types/common";
@@ -14,7 +14,31 @@ import { addLeadingAndTrailingSlash, addLeadingSlash } from "./utils/basic-utils
 import { Readable } from "node:stream";
 import { ReadableStream } from "node:stream/web";
 import { UserAccessToken, UserAccessTokenCodec } from "./types/user-access-token";
+import { AccessTokenChangeOptions } from "./types/access-token-change";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
+
+/**
+ * Creates the short-lived bearer JWT used for authenticating requests against the cloud storage API.
+ */
+const signCloudJwt = (applicationId: string, contractId: string, privateKey: string): string => {
+    const payload: JwtPayload = {
+        sub: applicationId,
+        iss: contractId,
+        aud: "cloud",
+        iat: Math.floor(Date.now() / 1000),
+        exp: Math.floor(Date.now() / 1000 + 60),
+    };
+
+    return sign(payload, privateKey, {
+        algorithm: "PS512",
+        keyid: `${contractId}_${applicationId}_0`,
+        header: {
+            typ: "at+jwt",
+            alg: "PS512",
+            kid: `${contractId}_${applicationId}_0`,
+        },
+    });
+};
 
 // begin createProvisionalStorage
 export interface CreateProvisionalStorageOptions {
@@ -96,7 +120,7 @@ const createProvisionalStorage = async (
 // end createProvisionalStorage
 
 // begin getUserStorage
-export interface GetUserStorageOptions {
+export interface GetUserStorageOptions extends AccessTokenChangeOptions {
     contractDetails: ContractDetails;
     userAccessToken: UserAccessToken;
 }
@@ -254,25 +278,7 @@ const listStorageFiles = async (
                 hooks: {
                     beforeRequest: [
                         (options) => {
-                            const jwt: string = sign(
-                                {
-                                    sub: sdkConfig.applicationId,
-                                    iss: contractId,
-                                    aud: "cloud",
-                                    iat: Math.floor(Date.now() / 1000),
-                                    exp: Math.floor(Date.now() / 1000 + 60),
-                                },
-                                privateKey.toString(),
-                                {
-                                    algorithm: "PS512",
-                                    keyid: `${contractId}_${sdkConfig.applicationId}_0`,
-                                    header: {
-                                        typ: "at+jwt",
-                                        alg: "PS512",
-                                        kid: `${contractId}_${sdkConfig.applicationId}_0`,
-                                    },
-                                }
-                            );
+                            const jwt = signCloudJwt(sdkConfig.applicationId, contractId, privateKey.toString());
                             options.headers["Authorization"] = `Bearer ${jwt}`;
                         },
                     ],
@@ -361,25 +367,7 @@ const downloadStorageFile = async (
                 hooks: {
                     beforeRequest: [
                         (options) => {
-                            const jwt: string = sign(
-                                {
-                                    sub: sdkConfig.applicationId,
-                                    iss: contractId,
-                                    aud: "cloud",
-                                    iat: Math.floor(Date.now() / 1000),
-                                    exp: Math.floor(Date.now() / 1000 + 60),
-                                },
-                                privateKey.toString(),
-                                {
-                                    algorithm: "PS512",
-                                    keyid: `${contractId}_${sdkConfig.applicationId}_0`,
-                                    header: {
-                                        typ: "at+jwt",
-                                        alg: "PS512",
-                                        kid: `${contractId}_${sdkConfig.applicationId}_0`,
-                                    },
-                                }
-                            );
+                            const jwt = signCloudJwt(sdkConfig.applicationId, contractId, privateKey.toString());
                             options.headers["Authorization"] = `Bearer ${jwt}`;
                         },
                     ],
@@ -448,25 +436,7 @@ const deleteStorageFiles = async (
                 hooks: {
                     beforeRequest: [
                         (options) => {
-                            const jwt: string = sign(
-                                {
-                                    sub: sdkConfig.applicationId,
-                                    iss: contractId,
-                                    aud: "cloud",
-                                    iat: Math.floor(Date.now() / 1000),
-                                    exp: Math.floor(Date.now() / 1000 + 60),
-                                },
-                                privateKey.toString(),
-                                {
-                                    algorithm: "PS512",
-                                    keyid: `${contractId}_${sdkConfig.applicationId}_0`,
-                                    header: {
-                                        typ: "at+jwt",
-                                        alg: "PS512",
-                                        kid: `${contractId}_${sdkConfig.applicationId}_0`,
-                                    },
-                                }
-                            );
+                            const jwt = signCloudJwt(sdkConfig.applicationId, contractId, privateKey.toString());
                             options.headers["Authorization"] = `Bearer ${jwt}`;
                         },
                     ],
@@ -567,25 +537,7 @@ const uploadFileToStorage = async (
                 hooks: {
                     beforeRequest: [
                         (options) => {
-                            const jwt: string = sign(
-                                {
-                                    sub: sdkConfig.applicationId,
-                                    iss: contractId,
-                                    aud: "cloud",
-                                    iat: Math.floor(Date.now() / 1000),
-                                    exp: Math.floor(Date.now() / 1000 + 60),
-                                },
-                                privateKey.toString(),
-                                {
-                                    algorithm: "PS512",
-                                    keyid: `${contractId}_${sdkConfig.applicationId}_0`,
-                                    header: {
-                                        typ: "at+jwt",
-                                        alg: "PS512",
-                                        kid: `${contractId}_${sdkConfig.applicationId}_0`,
-                                    },
-                                }
-                            );
+                            const jwt = signCloudJwt(sdkConfig.applicationId, contractId, privateKey.toString());
                             options.headers["Authorization"] = `Bearer ${jwt}`;
                         },
                     ],
