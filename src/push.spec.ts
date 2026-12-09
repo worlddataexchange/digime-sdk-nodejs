@@ -169,6 +169,7 @@ describe.each<[string, ReturnType<typeof SDK.init>, string]>([
             const refreshCallback = jest.fn();
             const jkuCallback = jest.fn();
             const pushCallback = jest.fn();
+            const onAccessTokenChange = jest.fn();
 
             beforeAll(async () => {
                 const pushScope = nock(new URL(baseUrl).origin)
@@ -221,7 +222,17 @@ describe.each<[string, ReturnType<typeof SDK.init>, string]>([
                 refreshScope.on("request", refreshCallback);
                 verifyJKUScope.on("request", jkuCallback);
 
-                await sdk.pushData({ ...defaultValidDataPush });
+                await sdk.pushData({ ...defaultValidDataPush, onAccessTokenChange });
+            });
+
+            it(`onAccessTokenChange is called once with the refreshed and the previous token`, () => {
+                expect(onAccessTokenChange).toHaveBeenCalledTimes(1);
+                expect(onAccessTokenChange).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        accessToken: expect.objectContaining({ value: "refreshed-sample-token" }),
+                    }),
+                    defaultValidDataPush.userAccessToken
+                );
             });
 
             it(`Refresh endpoint is called`, () => {

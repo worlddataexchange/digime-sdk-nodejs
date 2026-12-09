@@ -13,9 +13,7 @@ import { ContractDetails, ContractDetailsCodec } from "./types/common";
 import * as t from "io-ts";
 import { Readable } from "node:stream";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
-import { isFunction } from "./utils/basic-utils";
-
-type AccessTokenChangeHandler = (response: UserAccessToken) => void;
+import { AccessTokenChangeHandler } from "./types/access-token-change";
 
 export interface PushDataToLibraryOptions {
     type: "library";
@@ -60,7 +58,7 @@ export const PushProviderOptionsCodec: t.Type<PushDataToProviderOptions> = t.typ
 });
 
 const pushData = async (options: PushDataOptions, sdkConfig: SDKConfiguration): Promise<void> => {
-    const { type, contractDetails, userAccessToken, onAccessTokenChange } = options;
+    const { type, contractDetails, userAccessToken } = options;
 
     if (!ContractDetailsCodec.is(contractDetails)) {
         throw new TypeValidationError("Contract Details failed type validation.");
@@ -70,28 +68,21 @@ const pushData = async (options: PushDataOptions, sdkConfig: SDKConfiguration): 
         throw new TypeValidationError("User access token failed type validation.");
     }
 
-    let pushResponse;
     if (type === "library") {
         if (!PushLibraryOptionsCodec.is(options)) {
             throw new TypeValidationError("Push to library type validation failed.");
         }
-        pushResponse = await pushToLibrary(options, sdkConfig);
+        await pushToLibrary(options, sdkConfig);
     }
 
-    if (type === "provider") {
-        if (!PushProviderOptionsCodec.is(options)) {
-            throw new TypeValidationError("Push to provider type validation failed.");
-        }
-        pushResponse = await pushToProvider(options, sdkConfig);
+    if (type !== "provider") {
+        return;
     }
 
-    if (
-        pushResponse?.userAccessToken &&
-        pushResponse.userAccessToken !== userAccessToken &&
-        isFunction(onAccessTokenChange)
-    ) {
-        onAccessTokenChange(pushResponse.userAccessToken);
+    if (!PushProviderOptionsCodec.is(options)) {
+        throw new TypeValidationError("Push to provider type validation failed.");
     }
+    await pushToProvider(options, sdkConfig);
 };
 
 const _pushToLibrary = async (

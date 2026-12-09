@@ -14,6 +14,7 @@ import { addLeadingAndTrailingSlash, addLeadingSlash } from "./utils/basic-utils
 import { Readable } from "node:stream";
 import { ReadableStream } from "node:stream/web";
 import { UserAccessToken, UserAccessTokenCodec } from "./types/user-access-token";
+import { AccessTokenChangeOptions } from "./types/access-token-change";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
 
 /**
@@ -119,7 +120,7 @@ const createProvisionalStorage = async (
 // end createProvisionalStorage
 
 // begin getUserStorage
-export interface GetUserStorageOptions {
+export interface GetUserStorageOptions extends AccessTokenChangeOptions {
     contractDetails: ContractDetails;
     userAccessToken: UserAccessToken;
 }

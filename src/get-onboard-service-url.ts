@@ -8,6 +8,7 @@ import { getRandomAlphaNumeric } from "./crypto";
 import { net } from "./net";
 import { Session } from "./types/api/session";
 import { UserAccessToken, UserAccessTokenCodec } from "./types/user-access-token";
+import { AccessTokenChangeOptions } from "./types/access-token-change";
 import { sign } from "jsonwebtoken";
 import { URL, URLSearchParams } from "node:url";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
@@ -30,7 +31,7 @@ import { TypeValidationError } from "./errors";
 import { isNonEmptyString } from "./utils/basic-utils";
 import sdkVersion from "./sdk-version";
 
-export interface GetOnboardServiceUrlOptions {
+export interface GetOnboardServiceUrlOptions extends AccessTokenChangeOptions {
     /**
      * Any contract related details here.
      */

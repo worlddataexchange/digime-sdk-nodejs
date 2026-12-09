@@ -26,6 +26,7 @@ export { GetPortabilityReportOptions, GetPortabilityReportResponse } from "./get
 export { GetServiceSampleDataSetsOptions, GetServiceSampleDataSetsResponse } from "./get-service-sample-datasets";
 export { PushDataOptions } from "./push";
 export { RefreshTokenOptions } from "./refresh-token";
+export { AccessTokenChangeHandler, AccessTokenChangeOptions } from "./types/access-token-change";
 export { SDKConfiguration } from "./types/sdk-configuration";
 export { Session } from "./types/api/session";
 export { MappedFileMetadata, RawFileMetadata } from "./types/api/ca-file-response";

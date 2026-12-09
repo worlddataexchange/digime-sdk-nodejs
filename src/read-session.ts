@@ -8,6 +8,7 @@ import { getRandomAlphaNumeric } from "./crypto";
 import { getValueByPath } from "./utils/basic-utils";
 import { assertIsSession, Session } from "./types/api/session";
 import { UserAccessToken, UserAccessTokenCodec } from "./types/user-access-token";
+import { AccessTokenChangeOptions } from "./types/access-token-change";
 import { SDKConfiguration } from "./types/sdk-configuration";
 import {
     Consumer,
@@ -21,7 +22,7 @@ import { TypeValidationError } from "./errors";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
 import sdkVersion from "./sdk-version";
 
-export interface ReadSessionOptions {
+export interface ReadSessionOptions extends AccessTokenChangeOptions {
     contractDetails: ContractDetails;
     userAccessToken: UserAccessToken;
     sessionOptions?: PullSessionOptions;

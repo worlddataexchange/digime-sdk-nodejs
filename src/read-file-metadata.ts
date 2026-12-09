@@ -9,11 +9,12 @@ import { getRandomAlphaNumeric } from "./crypto";
 import { assertIsDecodedCAFileHeaderResponse, MappedFileMetadata, RawFileMetadata } from "./types/api/ca-file-response";
 import { SDKConfiguration } from "./types/sdk-configuration";
 import { UserAccessToken } from "./types/user-access-token";
+import { AccessTokenChangeOptions } from "./types/access-token-change";
 import { sign } from "jsonwebtoken";
 import { refreshTokenWrapper } from "./utils/refresh-token-wrapper";
 import { ContractDetails } from "./types/common";
 
-export interface ReadFileMetadataOptions {
+export interface ReadFileMetadataOptions extends AccessTokenChangeOptions {
     sessionKey: string;
     fileName: string;
     userAccessToken: UserAccessToken;
