@@ -2,11 +2,11 @@
  * © World Data Exchange. All rights reserved.
  */
 
-export const TEST_BASE_URL = "https://api.digi.me/v1.7/";
-export const TEST_ONBOARD_URL = "https://api.digi.me/apps/saas/";
+export const TEST_BASE_URL = "https://api.wdxglobal.com/v1.7/";
+export const TEST_ONBOARD_URL = "https://apps.wdxglobal.com/auth/";
 
-export const TEST_CUSTOM_BASE_URL = "https://api.digi.test/v7/";
-export const TEST_CUSTOM_ONBOARD_URL = "https://api.digi.test/saas/";
+export const TEST_CUSTOM_BASE_URL = "https://api.wdx.test/v7/";
+export const TEST_CUSTOM_ONBOARD_URL = "https://api.wdx.test/saas/";
 
 export const SAMPLE_TOKEN = {
     accessToken: {

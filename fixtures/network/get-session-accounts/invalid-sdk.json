@@ -1,6 +1,6 @@
 [
     {
-        "scope": "https://api.digi.me",
+        "scope": "https://api.wdxglobal.com",
         "method": "GET",
         "path": "/v1.7/permission-access/query/test-session-key/accounts.json",
         "status": 400,
@@ -14,7 +14,7 @@
     },
 
     {
-        "scope": "https://api.digi.test",
+        "scope": "https://api.wdx.test",
         "method": "GET",
         "path": "/v7/permission-access/query/test-session-key/accounts.json",
         "status": 400,

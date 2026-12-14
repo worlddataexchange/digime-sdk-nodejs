@@ -178,7 +178,7 @@ const getAuthorizeUrl = async (
     result.search = new URLSearchParams({
         code,
         sourceType: sourceType,
-        ...(serviceId && { service: serviceId.toString() }),
+        ...(serviceId && { service: String(serviceId) }),
         ...(sampleData && sampleData.dataSet && { sampleDataSet: sampleData.dataSet }),
         ...(sampleData && sampleData.autoOnboard && { sampleDataAutoOnboard: sampleData.autoOnboard.toString() }),
         ...(locale && { lng: locale }),
