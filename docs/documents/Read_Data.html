@@ -36,7 +36,7 @@
 </code><button type="button">Copy</button></pre>
 
 <p>If you want to download just file metadata please use similar approach with method <a href="../interfaces/SDK.DigimeSDK.html#readfilemetadata" class="tsd-kind-property">readFileMetadata()</a>.</p>
-<p>Note that readAllFiles is helper method that uses readFileList and readFile methods to return entire data set and also help user maintain latest access token and file list status. If readFileList and readFile methods are used please add logic to maintain latest access token since both of these method will try to do refresh of token automatically.</p>
+<p>Note that readAllFiles is helper method that uses readFileList and readFile methods to return entire data set and also help user maintain latest access token and file list status. If readFileList and readFile methods are used please add logic to maintain latest access token since both of these method will try to do refresh of token automatically. Pass <code>onAccessTokenChange</code> to these methods to be notified with (newToken, previousToken) right after a refresh, before the call is retried. The same option is available on all methods that refresh the access token (readAccounts, readSession, readFileList, readFile, readFileMetadata, getUserStorage, getOnboardServiceUrl, getReauthorizeAccountUrl and pushData).</p>
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">
